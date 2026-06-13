@@ -1,36 +1,32 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# UK Energy – Frontend
 
-## Getting Started
+UI showing the UK energy mix and the optimal EV charging window.
 
-First, run the development server:
+## Stack
+Next.js (App Router) + TypeScript, Tailwind CSS, Recharts, Vitest + React Testing Library.
 
+## Features
+- Three pie charts of the energy mix (today, tomorrow, day after), each with
+  the clean energy share.
+- Charging-length form (1–6h) returning the optimal window: start, end and
+  average clean energy percentage.
+- Loading skeletons and a notice while the free server wakes up.
+
+## Run locally
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev    # http://localhost:3001
+npm test
 ```
+Requires the backend running (default http://localhost:3000).
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Environment variables
+- `NEXT_PUBLIC_API_URL` – backend URL. Set in `.env.local` for local dev.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Deploy
+Static export (`output: "export"`), hosted on Render as a Static Site.
+Build: `npm run build`, publish directory: `out`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Links
+- Backend repo: [LINK]
+- Live app: [LINK]
